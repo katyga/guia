@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia sobre TDAH</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #023047;
+            display: flex;
+            flex-direction: column;
+            color: #f3f4f6;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background-color: #035d80;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            color: #ffffff;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            color: #d1e7f5;
+            font-size: 1.1em;
+        }
+
+        /* GRADE DE TÓPICOS */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 30px;
+            flex: 1;
+            padding: 40px;
+            width: 100vw;
+        }
+
+        .rectangle {
+            background-color: #ccdbdc;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #1e1e1e;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .rectangle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+            filter: brightness(1.1);
+        }
+
+        /* CONTEÚDO DOS TÓPICOS */
+        .content {
+            display: none;
+            margin: 40px auto;
+            padding: 25px;
+            background-color: #1f2937;
+            border-radius: 12px;
+            max-width: 900px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .content h2 {
+            color: #f9fafb;
+        }
+
+        .content p {
+            color: #d1d5db;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .content ul {
+            color: #d1d5db;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        /* BOTÃO DE VOLTAR */
+        .back-button {
+            display: none;
+            background-color: #ccdbdc;
+            color: #1e1e1e;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:hover {
+            background-color: #a53860;
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 1.6em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 1.4em;
+            }
+
+            header p {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Guia sobre TDAH</h1>
+        <p>Informações e soluções práticas para compreender e lidar com o Transtorno de Déficit de Atenção e Hiperatividade</p>
+    </header>
+
+    <!-- GRADE DE TÓPICOS -->
+    <div class="grid-container" id="topics">
+        <div class="rectangle" onclick="showContent('content1')">Definição e Características do TDAH</div>
+        <div class="rectangle" onclick="showContent('content2')">Comorbidades Associadas</div>
+        <div class="rectangle" onclick="showContent('content3')">Persistência dos Sintomas na Vida Adulta</div>
+        <div class="rectangle" onclick="showContent('content4')">Impactos do TDAH</div>
+        <div class="rectangle" onclick="showContent('content5')">Diagnóstico do TDAH</div>
+        <div class="rectangle" onclick="showContent('content6')">TDAH no Contexto Escolar</div>
+        <div class="rectangle" onclick="showContent('content7')">Uso de Jogos Digitais como Ferramenta Educacional para TDAH</div>
+        <div class="rectangle" onclick="showContent('content8')">Impacto do TDAH no Desenvolvimento Emocional</div>
+        <div class="rectangle" onclick="showContent('content9')">Influência do TDAH nas Habilidades Sociais</div>
+    </div>
+
+    <!-- BOTÃO DE VOLTAR -->
+    <button class="back-button" id="backButton" onclick="goBack()">← Voltar</button>
+
+    <!-- CONTEÚDO DOS TÓPICOS -->
+    <div id="content1" class="content">
+        <h2>Definição e Características do TDAH</h2>
+        <p>O Transtorno de Déficit de Atenção e Hiperatividade (TDAH) é um distúrbio do neurodesenvolvimento que se manifesta por um padrão persistente de desatenção, impulsividade e hiperatividade, interferindo no funcionamento social, acadêmico e emocional do indivíduo. De acordo com o Manual Diagnóstico e Estatístico de Transtornos Mentais (DSM-5, APA, 2014), o TDAH é caracterizado pela dificuldade em manter a atenção, controlar impulsos e regular níveis de atividade de acordo com o contexto.</p>
+
+        <p>As principais características do TDAH incluem:</p>
+        <ul>
+            <li><strong>Déficit de atenção:</strong> dificuldade em concentrar-se em tarefas, seguir instruções e concluir atividades, especialmente quando exigem esforço mental prolongado.</li>
+            <li><strong>Hiperatividade:</strong> comportamento inquieto, dificuldade em permanecer parado, fala excessiva e sensação constante de necessidade de movimento.</li>
+            <li><strong>Impulsividade:</strong> tendência a agir sem pensar, interromper conversas ou atividades, e dificuldade em esperar a sua vez.</li>
+        </ul>
+
+        <p>Esses sintomas variam em intensidade e podem se apresentar de forma predominantemente desatenta, predominantemente hiperativa/impulsiva ou combinada, conforme o tipo de TDAH. Além disso, o transtorno costuma aparecer na infância, podendo persistir na adolescência e na vida adulta. Estudos indicam que entre 3% e 7% das crianças em idade escolar são diagnosticadas com TDAH, sendo mais comum em meninos (APA, 2014; Rohde et al., 2019).</p>
+
+        <p>É importante destacar que o TDAH não está relacionado à falta de disciplina ou à má educação, mas sim a alterações neurobiológicas que afetam áreas do cérebro responsáveis pela atenção, controle dos impulsos e regulação emocional. Por isso, o diagnóstico e o acompanhamento adequado são fundamentais para o desenvolvimento saudável da criança, envolvendo família, escola e profissionais especializados.</p>
+    </div>
+
+    <div id="content2" class="content">
+        <h2>Comorbidades Associadas</h2>
+        <p> O Transtorno de Déficit de Atenção e Hiperatividade (TDAH) frequentemente está associado a outras condições psiquiátricas e comportamentais, conhecidas como comorbidades. Essas comorbidades podem intensificar os sintomas do transtorno e dificultar o diagnóstico e o tratamento adequados. Estudos apontam que cerca de 50% a 70% das crianças com TDAH apresentam, ao longo da vida, algum tipo de comorbidade (Condemarín, Gorostegui & Milicic, 2006; Rohde & Benczik, 1999).
+Entre as comorbidades mais comuns estão os transtornos de ansiedade, o transtorno opositor desafiador (TOD), os transtornos de conduta, os transtornos de humor, como a depressão e o transtorno bipolar, além de dificuldades de aprendizagem, como dislexia e discalculia. Em alguns casos, também podem estar presentes transtornos do espectro autista (TEA) e transtornos relacionados ao uso de substâncias, especialmente em adolescentes e adultos com TDAH (BROWN; KENNEDY, 2019; ROHDE et al., 2019).
+Essas condições associadas podem prejudicar o desempenho escolar, as relações familiares e sociais, além de aumentar o risco de problemas emocionais e comportamentais. Por isso, é essencial que o diagnóstico do TDAH seja feito de forma cuidadosa e multidisciplinar, considerando todos os aspectos do desenvolvimento da criança.
+O reconhecimento das comorbidades possibilita intervenções mais eficazes e personalizadas, envolvendo acompanhamento médico, psicológico e pedagógico. Assim, compreender as comorbidades do TDAH é fundamental para promover uma abordagem integral, que favoreça o bem-estar e o desenvolvimento global do indivíduo.
+</p>
+    </div>
+    <div id="content3" class="content">
+        <h2>Persistência dos Sintomas na Vida Adulta</h2>
+        <p>Embora o Transtorno de Déficit de Atenção e Hiperatividade (TDAH) seja geralmente identificado na infância, diversos estudos indicam que seus sintomas podem persistir na adolescência e na vida adulta. Durante muito tempo, acreditava-se que o TDAH desaparecia com o amadurecimento; entretanto, pesquisas mais recentes demonstram que entre 30% e 60% dos indivíduos diagnosticados na infância continuam apresentando sintomas significativos na vida adulta (Harpin, 2005; Fowler, 1992; Weis & Hechtman, 1993; McGough & Barkley, 2004).
+Na fase adulta, o TDAH tende a se manifestar de maneira diferente. A hiperatividade física observada em crianças costuma dar lugar a uma agitação interna e à dificuldade de relaxar. A desatenção permanece evidente, refletindo-se em problemas de organização, esquecimento, procrastinação e dificuldade em manter o foco em tarefas prolongadas. Já a impulsividade pode gerar comportamentos precipitados, dificuldades em relacionamentos interpessoais e decisões inadequadas no ambiente profissional.
+Essas manifestações podem impactar negativamente diversos aspectos da vida adulta, incluindo o desempenho acadêmico e profissional, as relações afetivas e familiares, e a saúde mental. Adultos com TDAH não diagnosticado frequentemente relatam sentimentos de frustração, baixa autoestima e ansiedade, decorrentes das dificuldades em atender às demandas do cotidiano.
+Por isso, reconhecer a persistência dos sintomas é fundamental para o tratamento adequado e para a melhoria da qualidade de vida. O acompanhamento multidisciplinar — envolvendo médicos, psicólogos e terapeutas — contribui para o desenvolvimento de estratégias que auxiliam na organização pessoal, controle emocional e aprimoramento das habilidades sociais, permitindo ao indivíduo lidar melhor com os desafios da vida adulta.
+</p>
+    </div>
+    <div id="content4" class="content">
+        <h2>Impactos do TDAH</h2>
+        <p>O Transtorno de Déficit de Atenção e Hiperatividade (TDAH) exerce impacto significativo em diferentes áreas da vida de crianças, adolescentes e adultos. Na infância, os sintomas do transtorno podem comprometer o desempenho escolar, dificultando a concentração, a organização e a conclusão de tarefas acadêmicas. Além disso, a impulsividade e a hiperatividade podem gerar conflitos com colegas e professores, prejudicando o desenvolvimento de habilidades sociais e afetivas (Alves & Bonfim, 2016; Barkley, 2020).
+O impacto do TDAH não se limita ao ambiente escolar. Ele também afeta a vida familiar, podendo causar estresse nos pais e responsáveis devido à necessidade de atenção constante, ajustes de rotina e suporte emocional. Em alguns casos, a dificuldade de controle emocional da criança pode resultar em conflitos familiares, afetando a harmonia e a interação familiar.
+Na vida adulta, o TDAH pode comprometer o desempenho profissional, a gestão financeira, os relacionamentos afetivos e a saúde mental, aumentando a propensão a transtornos de humor, ansiedade e baixa autoestima. A impulsividade característica do transtorno também pode levar a decisões precipitadas, acidentes ou problemas legais.
+Estudos indicam que o impacto do TDAH é multidimensional, envolvendo aspectos cognitivos, comportamentais, emocionais e sociais. Por isso, estratégias de intervenção eficazes devem considerar não apenas o tratamento clínico, mas também o apoio familiar, pedagógico e social, promovendo o desenvolvimento integral do indivíduo e a melhoria da qualidade de vida (Rohde et al., 2019; Brown & Kennedy, 2019).
+</p>
+    </div>
+    <div id="content5" class="content">
+        <h2>Diagnóstico do TDAH</h2>
+        <p>O diagnóstico do Transtorno de Déficit de Atenção e Hiperatividade (TDAH) é clínico e multidimensional, envolvendo a avaliação de comportamentos, histórico de desenvolvimento e análise de sintomas em diferentes contextos da vida do indivíduo. Não há exame laboratorial específico que confirme o transtorno; por isso, o diagnóstico depende da observação detalhada e da coleta de informações de múltiplas fontes, incluindo pais, professores e, quando possível, o próprio paciente (Rohde et al., 2019).
+Segundo o DSM-5 (APA, 2014), para que o TDAH seja diagnosticado, os sintomas de desatenção e/ou hiperatividade/impulsividade devem estar presentes há pelo menos seis meses, serem incompatíveis com o nível de desenvolvimento da criança e causar prejuízos significativos em pelo menos dois ambientes, como escola, casa ou atividades sociais. Além disso, é essencial descartar outras condições médicas ou psicológicas que possam explicar os sintomas, como ansiedade, depressão ou dificuldades de aprendizagem.
+O processo diagnóstico geralmente inclui:
+Entrevistas clínicas estruturadas com os responsáveis e, quando possível, com a criança;
+Questionários e escalas de avaliação padronizadas, como Conners, SNAP-IV ou Vanderbilt, aplicados por profissionais especializados;
+Observação comportamental em diferentes contextos, incluindo escola e ambiente familiar;
+Histórico médico e psicológico, avaliando a presença de comorbidades que podem influenciar o quadro, como transtornos de ansiedade, depressão, transtorno opositor desafiador ou dificuldades de aprendizagem (BROWN; KENNEDY, 2019; ROHDE et al., 2019).
+O diagnóstico precoce e preciso é essencial para que estratégias de intervenção, tanto clínicas quanto pedagógicas, sejam implementadas de forma adequada. Um diagnóstico bem fundamentado permite planejar tratamentos individualizados, envolvendo acompanhamento médico, psicopedagógico e familiar, promovendo melhores resultados no desenvolvimento acadêmico, social e emocional da criança.
+</p>
+    </div>
+    <div id="content6" class="content">
+        <h2>TDAH no Contexto Escolar</h2>
+        <p>O Transtorno de Déficit de Atenção e Hiperatividade (TDAH) impacta significativamente a experiência escolar das crianças, influenciando o desempenho acadêmico, o comportamento em sala de aula e as relações sociais com colegas e professores. Crianças com TDAH frequentemente apresentam dificuldades em manter a atenção em atividades prolongadas, seguir instruções detalhadas, organizar tarefas e concluir trabalhos escolares, o que pode resultar em baixo rendimento acadêmico e frustração tanto para alunos quanto para educadores (Alves & Bonfim, 2016; Barkley, 2020).
+A impulsividade e a hiperatividade podem gerar interrupções durante as aulas, desrespeito a regras e conflitos com colegas, prejudicando a dinâmica da turma e a integração social da criança. Além disso, essas manifestações podem levar a rejeição social, baixa autoestima e sentimentos de inadequação, dificultando a construção de habilidades sociais e emocionais essenciais para o desenvolvimento infantil.
+Para minimizar os impactos do TDAH no contexto escolar, é fundamental adotar estratégias pedagógicas adaptadas, como:
+Planejamento de atividades estruturadas e divididas em etapas curtas;
+Uso de recursos visuais e tecnológicos para auxiliar na concentração;
+Feedback imediato e positivo, reforçando comportamentos adequados;
+Flexibilidade na avaliação e nos prazos, considerando as dificuldades de organização;
+Colaboração estreita entre professores, família e profissionais de saúde para acompanhamento individualizado (Moreno & Val-Derrama, 2015).
+A inclusão dessas estratégias permite potencializar o aprendizado, reduzir conflitos e favorecer o desenvolvimento cognitivo e social das crianças com TDAH. Dessa forma, a escola se torna um ambiente acolhedor e estimulante, capaz de apoiar o crescimento acadêmico e emocional dos alunos, promovendo melhores resultados e qualidade de vida.
+.
+</p>
+    </div>
+    <div id="content7" class="content">
+        <h2>Uso de Jogos Digitais como Ferramenta Educacional para TDAH</h2>
+        <p>O uso de tecnologia e jogos digitais tem se mostrado uma estratégia promissora no apoio ao desenvolvimento de crianças com Transtorno de Déficit de Atenção e Hiperatividade (TDAH). Jogos educativos podem proporcionar atividades interativas e motivadoras, que estimulam a atenção, o raciocínio lógico, a memória e o controle de impulsos, aspectos frequentemente desafiadores para crianças com esse transtorno (Rohde et al., 2019).
+Diferentemente de métodos tradicionais de ensino, os jogos digitais oferecem feedback imediato, permitindo que a criança perceba rapidamente os resultados de suas ações e aprenda com os erros de forma lúdica. Além disso, é possível adaptar o nível de dificuldade de acordo com as necessidades individuais, tornando o aprendizado mais personalizado e eficiente.
+Estudos apontam que a utilização de jogos digitais pode contribuir para o aumento da motivação e do engajamento escolar, melhorando a performance em tarefas cognitivas e a persistência diante de atividades desafiadoras. Também há evidências de que esses jogos auxiliam no desenvolvimento de habilidades sociais, como cooperação, respeito às regras e resolução de problemas em grupo (Alves & Bonfim, 2016; Barkley, 2020).
+É fundamental, entretanto, que o uso de jogos digitais seja supervisionado por educadores e familiares, garantindo que o conteúdo seja apropriado e que a tecnologia seja utilizada como ferramenta complementar ao ensino, e não como substituto da interação social e pedagógica. Quando bem planejados, os jogos digitais podem se tornar instrumentos eficazes para apoiar a aprendizagem, promover a inclusão escolar e melhorar a qualidade de vida de crianças com TDAH
+</p>
+    </div>
+    <div id="content8" class="content">
+        <h2>Impacto do TDAH no Desenvolvimento Emocional</h2>
+        <pO >O Transtorno de Déficit de Atenção e Hiperatividade (TDAH) interfere significativamente no desenvolvimento emocional das crianças, influenciando a forma como percebem, expressam e regulam suas emoções. Crianças com TDAH frequentemente apresentam dificuldade em controlar impulsos emocionais, instabilidade de humor e frustrações intensas, o que pode gerar sentimentos de ansiedade, baixa autoestima e desmotivação (Harpin, 2005; Rohde et al., 2019).
+A dificuldade de autorregulação emocional pode levar a explosões de raiva, choro excessivo ou comportamentos agressivos, afetando negativamente o convívio familiar e social. Além disso, essas crianças podem ter dificuldade em interpretar sinais sociais e compreender as emoções alheias, o que compromete a construção de relações saudáveis.
+O impacto emocional do TDAH tende a ser potencializado pela presença de comorbidades, como transtornos de ansiedade e depressão, que agravam a vulnerabilidade emocional e prejudicam a adaptação social e acadêmica. Intervenções precoces e integradas, incluindo apoio psicológico, estratégias pedagógicas adaptadas e acompanhamento familiar, são essenciais para auxiliar na regulação emocional e promover a autoestima, a resiliência e o bem-estar geral da criança.
+Estratégias como atividades lúdicas, exercícios de atenção plena (mindfulness) e jogos educativos podem ser eficazes para melhorar a gestão emocional, ajudando a criança a desenvolver habilidades de autocontrole, empatia e resolução de conflitos. Dessa forma, o suporte adequado contribui tanto para o desenvolvimento emocional quanto para o sucesso acadêmico e social.
+
+</p>
+    </div>
+    <div id="content9" class="content">
+        <h2>Influência do TDAH nas Habilidades Sociais</h2>
+        <p>O Transtorno de Déficit de Atenção e Hiperatividade (TDAH) pode afetar significativamente o desenvolvimento das habilidades sociais em crianças, influenciando suas interações com colegas, professores e familiares. Devido à impulsividade, desatenção e dificuldade de autocontrole, crianças com TDAH podem ter problemas para respeitar turnos em conversas, seguir regras de jogos e atividades coletivas, ou interpretar corretamente sinais sociais (Alves & Bonfim, 2016; Barkley, 2020).
+Essas dificuldades podem levar a conflitos frequentes, rejeição social e isolamento, prejudicando a construção de relacionamentos saudáveis e a autoestima da criança. Além disso, a dificuldade em compreender normas sociais e gerenciar emoções pode gerar frustrações recorrentes, que afetam não apenas as relações interpessoais, mas também o desempenho escolar e o bem-estar emocional.
+O impacto do TDAH nas habilidades sociais é exacerbado quando há comorbidades, como transtornos de ansiedade, depressão ou transtorno opositor desafiador, tornando ainda mais desafiadora a adaptação em grupos sociais e ambientes estruturados. Estudos destacam que intervenções direcionadas, como programas de treinamento em habilidades sociais, jogos cooperativos, atividades lúdicas e orientação psicopedagógica, podem melhorar significativamente a capacidade da criança de interagir de forma adequada e assertiva com os outros (Rohde et al., 2019; Brown & Kennedy, 2019).
+Assim, compreender a influência do TDAH nas habilidades sociais é essencial para a implementação de estratégias educativas e terapêuticas, promovendo a inclusão, o desenvolvimento socioemocional e o bem-estar geral da criança.
+</p>
+    </div>
+
+    <!-- SCRIPT DE INTERAÇÃO -->
+    <script>
+        function showContent(id) {
+            document.getElementById('topics').style.display = 'none';
+            document.getElementById('backButton').style.display = 'block';
+            const contents = document.getElementsByClassName('content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].style.display = 'none';
+            }
+            document.getElementById(id).style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack() {
+            document.getElementById('topics').style.display = 'grid';
+            document.getElementById('backButton').style.display = 'none';
+            const contents = document.getElementsByClassName('content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].style.display = 'none';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            
+        }
+    </script>
+</body>
+</html>
